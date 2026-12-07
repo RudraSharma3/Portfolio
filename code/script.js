@@ -309,6 +309,26 @@
     setTimeout(() => { copy.textContent = 'Copy'; }, 1800);
   });
 
+  // View counter: "👁 1,234 views". Counted once per tab session. The total is kept by the
+  // Freelance site's API (Supabase); no cookies, IDs or personal data. Hidden on any failure.
+  const views = $('#views');
+  if (views && window.fetch) {
+    let seen = false;
+    try { seen = sessionStorage.getItem('rs_viewed') === '1'; } catch (_) {}
+    fetch('https://freelance-kappa-orpin.vercel.app/api/views?site=portfolio', { method: seen ? 'GET' : 'POST' })
+      .then((r) => r.json())
+      .then((d) => {
+        if (typeof d.views !== 'number' || d.views < 1) return;
+        try { sessionStorage.setItem('rs_viewed', '1'); } catch (_) {}
+        const label = d.views.toLocaleString('en-IN') + (d.views === 1 ? ' view' : ' views');
+        views.setAttribute('aria-label', label);
+        views.innerHTML = '<span aria-hidden="true">👁️</span> <span aria-hidden="true"></span>';
+        views.lastChild.textContent = label;
+        views.hidden = false;
+      })
+      .catch(() => {});
+  }
+
   watch();
   onScroll();
 })();
