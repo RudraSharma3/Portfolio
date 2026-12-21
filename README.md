@@ -2,7 +2,10 @@
 
 Live at https://rudrasharma3.github.io/Portfolio/
 
-Plain HTML, CSS and JavaScript. No build step, no framework, no trackers.
+Plain HTML, CSS and JavaScript. No build step, no framework, no cookies.
+
+Continuing this work? The full project handoff (both sites, decisions, history, pending work) is in
+[Freelance/HANDOFF.md](https://github.com/RudraSharma3/Freelance/blob/main/HANDOFF.md).
 
 ## Files
 
