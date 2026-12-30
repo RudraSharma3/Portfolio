@@ -1,5 +1,5 @@
 import { clamp, mix, S, out, back, rnd, hex, mix3, C, Q0, qE, norm, path, FONT } from './engine.js?v=1';
-import { voice, library, storm, factory, city } from './worlds.js?v=1';
+import { voice, library, storm, factory, city } from './worlds.js?v=3';
 
 /* The film: five worlds in one space, one camera, no cuts.
    Each world keeps its own clock; the tables below say what time it is there for every moment G of the scroll. */
@@ -7,7 +7,6 @@ const at = (tab, g) => { if (g <= tab[0][0]) return tab[0][1]; for (let i = 1; i
 const smooth = tab => g => path(tab, g)[0];
 const film = {
   LEN: 15.5,
-  chapters: [['Ask', 1], ['Find', 3], ['Check', 5], ['Build', 9], ['Grow', 12]],
   scenes: [
     ['It starts with a question.', 'Someone asks out loud, and the sound opens into a landscape.'],
     ['Every word is heard.', 'Even the one that slipped, with the exact place and the reason.'],
@@ -16,14 +15,14 @@ const film = {
     ['What comes back is messy.', 'Wrong dates. Typos. Broken formulas. The same row, five times.'],
     ['So it gets put in order.', 'Every piece finds its place. Duplicates become one.'],
     ['Every cell is checked.', 'Bad ones are pulled out, fixed and put back. Nothing is changed silently.'],
-    ['One answer, fully traced.', 'DataPurge Studio: complex workbooks clean in under 2 minutes, at 99.9% accuracy.'],
+    ['One answer, fully traced.', 'The number, and the exact cells it came from.'],
     ['The code gets checked too.', 'An AI agent writes it fast. Guards decide what stays.'],
     ['No proof, no pass.', 'Leaked keys, unknown packages and "trust me, it works" go in the bin.'],
     ['What passes builds this page.', 'Piece by piece, only from checked work.'],
     ['And it keeps growing.', '2023: one small house. 2024: a street. 2025: a town.'],
     ['2026. The skyline.', 'BytePX, AI agents, and the big projects.'],
-    ['Every light is a project.', '23 repositories and six main projects.'],
-    ['AI systems that hold up on real, messy data.', 'That is what I build.'],
+    ['Every light is a project.', 'Seven main projects and 25 smaller ones.'],
+    ['AI agents that do real work, and show proof.', 'That is what I build.'],
   ],
   voiceT: smooth([[0, 0], [.9, 1.1], [1.3, 1.95], [2, 3.75], [2.4, 4.1], [3, 4.3]]),
   libT: smooth([[2.35, .3], [2.85, .75], [3.1, 1.2], [3.5, 2], [3.9, 2.85], [4.25, 3.2], [4.6, 3.9], [4.9, 4.4], [5.6, 5]]),

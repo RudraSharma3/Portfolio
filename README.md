@@ -30,7 +30,7 @@ Between the opening and About, one continuous 3D film plays as you scroll: a spo
 data, one traced answer, a factory with guards, and a city of repositories whose lights write the name. Plain WebGL 2, no library.
 
 - `engine.js`: the drawing kit (boxes, text, light, shadows, fog). `worlds.js`: the five worlds.
-  `film.js`: the words (`scenes`), and how the worlds join and when. `player.js`: scroll position, chapter bar, sharpness.
+  `film.js`: the words (`scenes`), and how the worlds join and when. `player.js`: scroll position, Skip button, sharpness.
 - Everything depends only on the scroll position, so it also runs backwards. It starts loading after the page has loaded.
 - **Still pictures instead** (`assets/film/*.webp`) for reduced motion, no JavaScript or no graphics chip.
   Test machines often have no graphics chip: add `?film` to the address to force the film, then `filmAt(8)` in the console jumps to a moment.
@@ -45,7 +45,8 @@ data, one traced answer, a factory with guards, and a city of repositories whose
   Links open as `#p-<id>`, e.g. `/Portfolio/#p-vox`.
 - **Add a repo to the archive:** add a line to `ARCHIVE` with the year the repo was created.
 - **Add a badge:** drop `<slug>.png` in `assets/certificates/`, make `thumbs/<slug>.webp` (about 440 px wide), add a line to `BADGES`.
-- **Update numbers:** only use figures that appear in the resume or a public repo.
+- **Private work:** overview only, marked private, no code link. In `ARCHIVE`, set `repo: null`.
+- **Update numbers:** only use figures that appear in the resume or a public repo (or, for private work, that project's own records).
 - **After changing CSS or JS:** bump the `?v=` number on the three `code/` links at the top and bottom of `index.html`,
   otherwise browsers that visited before keep using the old file for a while.
 
