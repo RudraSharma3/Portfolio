@@ -25,7 +25,7 @@
 try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true}))document.documentElement.classList.add('film-on')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="code/style.css?v=6">
+<link rel="stylesheet" href="code/style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -105,7 +105,7 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
     <figure><img src="assets/film/find.webp" alt="Shelves of books, some lit green and some lit amber" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Find</b> Two searches find the right pages.</figcaption></figure>
     <figure><img src="assets/film/check.webp" alt="A clean table with threads running to one answer: 462 hours" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Check</b> Messy data becomes one traced answer.</figcaption></figure>
     <figure><img src="assets/film/build.webp" alt="Blocks of code on a belt, passing checkpoints" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Build</b> Guards keep bad code out.</figcaption></figure>
-    <figure><img src="assets/film/grow.webp?v=2" alt="A city at night, each building named after a repository" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Grow</b> Every light is a project.</figcaption></figure>
+    <figure><img src="assets/film/grow.webp?v=3" alt="A city at night, each building named after a repository" width="1600" height="1000" loading="lazy" decoding="async"><figcaption><b>Grow</b> Every light is a project.</figcaption></figure>
 </div></div>
 </div>
 
@@ -158,13 +158,18 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
             <span class="stamp muted" style="--sd:.6s">Internal</span>
           </li>
           <li class="receipt" data-reveal>
+            <span class="fig">106</span>
+            <p>Pull requests merged in 6 weeks on a client's platform that monitors how companies use AI, with QA from first bug report to final fix.<small>BytePX · client work</small></p>
+            <span class="stamp muted" style="--sd:.6s">Client</span>
+          </li>
+          <li class="receipt" data-reveal>
             <span class="fig">5 / 5</span>
             <p>Test questions answered from the correct source document by VoxContextEngine's evaluation suite.<small>Open source</small></p>
             <a class="stamp" href="https://github.com/RudraSharma3/vox-context-engine#-evaluation--verification-benchmarks" target="_blank" rel="noopener" style="--sd:.65s">Eval run ↗</a>
           </li>
           <li class="receipt" data-reveal>
             <span class="fig">50%</span>
-            <p>Less marketing overhead for a client, from a Random Forest model with SHAP explanations their team could read and act on.<small>BytePX · client work</small></p>
+            <p>Less marketing overhead for a client, from a Random Forest model that predicts who will donate in the next 6 months, with SHAP explanations their team could read.<small>BytePX · client work</small></p>
             <span class="stamp muted" style="--sd:.65s">Client</span>
           </li>
           <li class="receipt" data-reveal>
@@ -179,13 +184,8 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
           </li>
           <li class="receipt" data-reveal>
             <span class="fig">15–20x</span>
-            <p>Faster workbook cleaning with DataPurge Studio than the ad-hoc Pandas scripts it replaced: under two minutes per complex workbook, at 99.9% accuracy.<small>BytePX</small></p>
+            <p>Faster workbook cleaning with DataPurge Studio than the manual process it replaced: under two minutes per complex workbook, at 99.9% accuracy.<small>BytePX</small></p>
             <a class="stamp" href="https://github.com/RudraSharma3/datapurge-studio" target="_blank" rel="noopener" style="--sd:.55s">Code ↗</a>
-          </li>
-          <li class="receipt" data-reveal>
-            <span class="fig">90%</span>
-            <p>Less processing time for a resume converter, one of several document pipelines I automated on Databricks and Spark.<small>BytePX · internal</small></p>
-            <span class="stamp muted" style="--sd:.6s">Internal</span>
           </li>
           <li class="receipt" data-reveal>
             <span class="fig word">Azure AI Engineer</span>
@@ -214,13 +214,12 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
         <div>
           <h3>BytePX<span>Associate ML Engineer</span></h3>
           <ul>
-            <li><b>Data agent.</b> Built an AI agent that connects, cleans, maps and validates data from plain-English prompts, inside Data-Tool, which reads from Salesforce, Amazon S3, Google Sheets, Dynamics 365 and cloud storage.</li>
-            <li><b>Client ML.</b> Trained a Random Forest with SHAP explanations that cut a client's marketing overhead by 50%, and deployed proofs of concept on IBM watsonx.</li>
-            <li><b>Hours reconciliation.</b> Automated ERP-to-employee hours checks end to end, saving 8–10 hours of manual work a month across 20+ employees.</li>
-            <li><b>DataPurge Studio.</b> Architected an async, multi-tenant data engine (FastAPI, PostgreSQL, Docker) that cleans complex multi-sheet workbooks in under 2 minutes at 99.9% accuracy, 15–20x faster than before.</li>
-            <li><b>Performance.</b> Made fuzzy matching 10x faster with an O(N) lookahead sniffer and RapidFuzz, streaming data through io.BytesIO buffers and Starlette thread pools.</li>
-            <li><b>Databricks and Spark.</b> Automated multi-format document processing and contract tracking, including a resume converter that cut processing time by 90%.</li>
-            <li><b>Mentoring.</b> I mentor two junior engineers on Python, Spark DataFrames and Databricks across three internal and client projects.</li>
+            <li><b>AI governance platform (client).</b> Built fault-tolerant connectors for GitHub, Jira, OpenAI, Cursor, Copilot and OpenTelemetry, and features that flag failing or slow AI services and AI use that breaks company rules or exposes sensitive data. Merged 106 pull requests in 6 weeks and ran QA end to end.</li>
+            <li><b>AI data agent.</b> Built an agent that connects, cleans, maps and validates data from plain-English prompts, inside Data-Tool, which reads from Salesforce, Amazon S3, Google Sheets, Dynamics 365 and cloud storage.</li>
+            <li><b>Donor prediction (client).</b> Built the full ML pipeline (Random Forest, SHAP) that predicts whether a donor will give in the next 6 months. It replaced manual prediction and cut the client's marketing overhead by 50%. Also delivered proofs of concept on IBM watsonx.</li>
+            <li><b>ChucklePulse.</b> Built a Google Chat standup bot (Next.js, TypeScript) used daily by 20+ employees. It asks, nudges and fills in the tracker by itself, saving managers 100+ minutes a day.</li>
+            <li><b>DataPurge Studio.</b> Architected an async, multi-tenant cleaning engine (FastAPI, PostgreSQL, Docker), live with the Salesforce team. Complex multi-sheet workbooks take under 2 minutes at 99.9% accuracy, 15–20x faster than the manual process, and fuzzy matching runs 10x faster than before.</li>
+            <li><b>Automation and mentoring.</b> Databricks and Spark document pipelines, including a resume converter that cut processing time by 90%, and ERP hours checks that save 8–10 hours of manual work a month. I also mentor two junior engineers.</li>
           </ul>
         </div>
       </article>
@@ -230,7 +229,7 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
           <h3>UltraTech Cement (Birla White)<span>AI &amp; ML Intern</span></h3>
           <ul>
             <li>Built Birbal 2.0, a multilingual agentic RAG chatbot on FastAPI for regional technical teams. Swapping blocking SQL/API calls for async retrieval cut query latency by 95%.</li>
-            <li>Added Hindi–English support and contextual state tracking, which improved query efficiency by 60%.</li>
+            <li>Added Hindi–English support and conversation-context tracking, so the bot answered 60% more queries.</li>
           </ul>
         </div>
       </article>
@@ -242,6 +241,16 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
             <li>Built GenAI prototypes, including multilingual chatbots and predictive models, with FastAPI and the Google Gemini API.</li>
           </ul>
         </div>
+      </article>
+      <article class="job" id="skills" data-reveal>
+        <p class="when">Skills<small>What I work with</small></p>
+        <dl class="skills">
+          <div><dt>AI and LLMs</dt><dd>LLMs, RAG, AI agents, MCP, LangChain, vector search (Qdrant), embeddings, prompt engineering</dd></div>
+          <div><dt>Machine learning</dt><dd>PyTorch, Scikit-learn, XGBoost, SHAP, NLP, speech analysis (Praat), LLM and model evaluation</dd></div>
+          <div><dt>Languages and front end</dt><dd>Python, TypeScript, JavaScript, SQL, React, Next.js</dd></div>
+          <div><dt>Backend and data</dt><dd>FastAPI, Flask, REST APIs, PostgreSQL, SQLAlchemy, Pandas, Spark, Databricks, Delta Lake</dd></div>
+          <div><dt>Cloud and DevOps</dt><dd>Azure, IBM watsonx, Docker, GitHub Actions, pytest, OpenTelemetry, Vercel</dd></div>
+        </dl>
       </article>
     </div>
   </div>
@@ -385,8 +394,8 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
   </div>
 </div>
 
-<script src="code/data.js?v=5" defer></script>
+<script src="code/data.js?v=6" defer></script>
 <script src="code/script.js?v=4" defer></script>
-<script type="module" src="code/film/player.js?v=6"></script>
+<script type="module" src="code/film/player.js?v=7"></script>
 </body>
 </html>

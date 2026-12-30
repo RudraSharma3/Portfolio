@@ -1,7 +1,7 @@
 /* Plays the film: turns the scroll position into a moment (0 to 15.5), draws it, and shows its words.
    The page keeps its own native scrolling. Starts only after the page has loaded. */
 import { Kit, S, clamp } from './engine.js?v=1';
-import { film, factory } from './film.js?v=6';
+import { film, factory } from './film.js?v=7';
 
 const root = document.documentElement, $ = (id) => document.getElementById(id);
 const pin = $('film-pin'), words = $('film-words'), skip = $('film-skip'), canvas = $('film-canvas'), box = $('film'), opening = $('top');

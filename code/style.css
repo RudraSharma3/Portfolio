@@ -261,6 +261,9 @@ a.stamp:hover { background: var(--accent); color: var(--paper); }
 .job li { position: relative; padding-left: 1.25rem; color: var(--ink-2); font-size: 1rem; }
 .job li::before { content: ""; position: absolute; left: 0; top: .78em; width: .55rem; height: 1px; background: var(--accent); }
 .job li b { color: var(--ink); font-weight: 500; }
+.skills { display: grid; gap: 1.1rem; }
+.skills dt { font-weight: 500; color: var(--ink); }
+.skills dd { margin: .15rem 0 0; color: var(--ink-2); }
 
 /* ---------- 5. projects (chapters) ---------- */
 .chapters { margin-top: 4rem; display: grid; gap: 5rem; }
