@@ -197,7 +197,7 @@ const factory = {
 
 /* ---------------------------------------------------------------- 5 city */
 const city = {
-  list: { 2023: ['Java GUI projects'], 2024: ['LeetCode', 'Data analysis', 'Laundry system'], 2025: ['Delivery dates', 'Medical NLP', 'AI Empathy Test', 'Wallet credit score', 'Crash game', 'Birla prototype', 'Bite-sized learning', 'Digital CV', '*Birbal 2.0'], 2026: ['Data-Tool', 'StandupPulse', 'Resume Tailor', '*Hours Reconciliation', 'JobPilot', 'Build your own CC', '*VoxContextEngine', 'Freelance site', 'ClearSpend', '*DataPurge Studio', 'SMS Parser', 'Vaultic', '*Speech Flaw Lab', 'Git Zero to Hero', 'Trader behaviour', '*AI-OS'] },
+  list: { 2023: ['Java GUI projects'], 2024: ['LeetCode', 'Data analysis', 'Laundry system'], 2025: ['Delivery dates', 'Medical NLP', 'AI Empathy Test', 'Wallet credit score', 'Crash game', 'Birla prototype', 'Bite-sized learning', 'Digital CV', '*Birbal 2.0'], 2026: ['Data-Tool', 'StandupPulse', 'Resume Tailor', '*Hours Reconciliation', 'JobPilot', 'Build your own CC', '*VoxContextEngine', 'Freelance site', 'ClearSpend', '*DataPurge Studio', 'SMS Parser', 'Vaultic', '*Speech Flaw Lab', 'Git Zero to Hero', 'Trader behaviour', 'Lead research', '*AI Design Workflow', '*AI-OS'] },
   prep(kit, phone) {
     const r = rnd(17); this.b = []; const zs = { 2023: -4, 2024: -16, 2025: -33, 2026: -58 };
     this.tex = kit.atlas(slot => {

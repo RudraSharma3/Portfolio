@@ -84,10 +84,10 @@
         <h3>${esc(r.name)}${r.tag ? `<em>${esc(r.tag)}</em>` : ''}</h3>
         <div class="go">
           ${r.live ? `<a href="${esc(r.live)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} live site">Live ${arrowOut}</a>` : ''}
-          <a href="${GH + esc(r.repo)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} on GitHub">Code ${arrowOut}</a>
+          ${r.repo ? `<a href="${GH + esc(r.repo)}" target="_blank" rel="noopener" aria-label="${esc(r.name)} on GitHub">Code ${arrowOut}</a>` : ''}
         </div>
         <p>${esc(r.line)}</p>
-        <div class="meta"><span><i style="background:${langColor(r.lang)}"></i>${esc(r.lang)}</span><span>github.com/RudraSharma3/${esc(r.repo)}</span></div>
+        <div class="meta"><span><i style="background:${langColor(r.lang)}"></i>${esc(r.lang)}</span><span>${r.repo ? `github.com/RudraSharma3/${esc(r.repo)}` : 'Private repository'}</span></div>
       </li>`).join('');
     const swap = () => {
       repos.innerHTML = html;

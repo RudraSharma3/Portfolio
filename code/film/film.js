@@ -1,5 +1,5 @@
 import { clamp, mix, S, out, back, rnd, hex, mix3, C, Q0, qE, norm, path, FONT } from './engine.js?v=1';
-import { voice, library, storm, factory, city } from './worlds.js?v=1';
+import { voice, library, storm, factory, city } from './worlds.js?v=2';
 
 /* The film: five worlds in one space, one camera, no cuts.
    Each world keeps its own clock; the tables below say what time it is there for every moment G of the scroll. */
@@ -22,7 +22,7 @@ const film = {
     ['What passes builds this page.', 'Piece by piece, only from checked work.'],
     ['And it keeps growing.', '2023: one small house. 2024: a street. 2025: a town.'],
     ['2026. The skyline.', 'BytePX, AI agents, and the big projects.'],
-    ['Every light is a project.', '23 repositories and six main projects.'],
+    ['Every light is a project.', '25 repositories and seven main projects.'],
     ['AI systems that hold up on real, messy data.', 'That is what I build.'],
   ],
   voiceT: smooth([[0, 0], [.9, 1.1], [1.3, 1.95], [2, 3.75], [2.4, 4.1], [3, 4.3]]),

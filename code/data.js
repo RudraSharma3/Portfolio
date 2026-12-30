@@ -1,6 +1,7 @@
 /* Content for the interactive parts of the page.
    Edit text here; layout lives in index.html and style.css, behaviour in script.js.
-   Rule for this file: every number must come from the resume or a public repo. */
+   Rule for this file: every number must come from the resume or a public repo.
+   Private work: overview only, marked private, with numbers from that project's own records. */
 
 const GH = 'https://github.com/RudraSharma3/';
 
@@ -46,11 +47,11 @@ const PROJECTS = [
     where: 'Multimodal AI Hackathon, Track C',
     year: '2026',
     line: 'Scores how a speech is delivered and points to the exact words where pacing, pitch or volume slipped. No LLM in the loop.',
-    metrics: [['75', 'recordings in the benchmark'], ['0', 'false flags on 290 s of clean audio'], ['75.2%', 'recall at IoU 0.3 (target: 80%)']],
+    metrics: [['75', 'recordings in the benchmark'], ['0', 'false flags on 290 s of clean audio'], ['75.2%', 'of the stronger flaws found (target: 80%)']],
     problem: 'Feedback on spoken delivery tends to be vague ("more energy"), and LLM critiques give a different answer every run. I wanted feedback pinned to timestamps that comes out the same every time.',
     built: 'A pipeline that aligns a recording to its transcript word by word, measures pitch, energy, pauses and clarity, compares them with a clean baseline (or LibriSpeech population norms), and flags regions snapped to word boundaries. Each flag comes with a plain-language reason, and the speech gets a 0–100 score across five dimensions.',
     how: 'Loudness normalisation to 16 kHz mono, voice activity detection, then the Montreal Forced Aligner for word and phoneme boundaries. Parselmouth (Praat) and Librosa extract F0, intensity, HNR and MFCCs. Features are speaker-normalised (semitones and dB relative to the median), scored as robust MAD z-scores, then grouped with hysteresis and snapped to words. FastAPI backend, React + Plotly + Wavesurfer front end, all in Docker.',
-    result: 'On a 75-recording benchmark built from five public-domain speeches with flaws injected at five severity levels, it raised zero false flags on clean control audio. Recall at IoU 0.3 reached 75.2% against an 80% target, so that gate is still marked as failing.',
+    result: 'On a 75-recording benchmark built from five public-domain speeches with flaws injected at five severity levels, it raised zero false flags on clean control audio. On the two strongest flaw levels, recall at IoU 0.3 reached 75.2% against an 80% target, so that gate is still marked as failing. Across all levels, subtle flaws included, it is about 57%.',
     note: 'The benchmark file keeps the failing gate in. I would rather show the miss than round it up.',
     stack: ['Python', 'FastAPI', 'Montreal Forced Aligner', 'Parselmouth', 'Librosa', 'React', 'Plotly', 'Docker'],
     fig: 'From audio to a flagged word',
@@ -62,16 +63,33 @@ const PROJECTS = [
     name: 'AI-OS',
     where: 'Open source',
     year: '2026',
-    line: 'Rules, hooks and checks that sit between me and AI coding agents, so every session starts from the same ground truth.',
-    metrics: [['1', 'canonical rule file shared by every agent'], ['27-point', 'doctor check on install'], ['10-point', 'gate before a lesson becomes a rule']],
-    problem: 'AI coding agents start every session from zero. Instructions drift between tools, the same mistakes come back, and letting an agent rewrite its own rules invites prompt injection.',
-    built: 'A versioned operating layer you install into any repo: one canonical AGENTS.md with thin adapters for Claude, Gemini and Codex, playbooks for common work, and a self-improvement loop where lessons are logged as candidates and promoted only after a 10-point check.',
-    how: 'Pre-commit hooks block leaked secrets (sk-, AKIA, ghp_ and similar) and dependencies nobody approved, which also catches hallucinated packages. An evidence runner writes execution records, so "all tests pass" has to be backed by a real run. A 27-point doctor checks hook paths, CODEOWNERS and pinned action SHAs. Manager–worker orchestration over MCP fixes interface contracts before code is generated, and static rules sit in a pinned prefix to make prompt-cache hits likely.',
-    result: 'Installs into a project in three commands and runs fully offline. Its effect on agent speed and cost hasn\'t been benchmarked yet; that is the next step, and the README says so.',
-    stack: ['Shell', 'Python', 'Git hooks', 'MCP', 'Claude Code', 'Gemini', 'Codex'],
-    fig: 'Where the rules live',
-    flow: [['Engineer', 'Task + prompt contract'], ['AGENTS.md', 'One canonical rule set', 1], ['Adapters', 'CLAUDE.md · GEMINI.md · CODEX.md'], ['Guards', 'Secrets · deps · evidence'], ['Lessons', 'Promoted after a 10-point gate']],
-    links: [['Code', GH + 'ai-operating-system']],
+    line: 'Guardrails for repositories where AI agents write code: one set of rules for every agent, and a gate that stops leaked keys and unapproved packages.',
+    metrics: [['19', 'checks in a read-only repository audit'], ['27-point', 'doctor check on an installed project'], ['10', 'agent skills, from planning to handover']],
+    problem: 'AI coding agents start every session from zero. Instructions drift between tools, made-up packages slip into installs, and "all tests pass" is easy to say without running anything.',
+    built: 'A command-line tool and a set of files you install into any repo. It audits the project first and gives you a report, then adds one AGENTS.md that Claude, Gemini, Codex and other agents all read, plus checks on commands, commits and pull requests.',
+    how: 'Commits with credentials, .env files or unapproved dependencies are blocked. Pull requests are checked again on the server with the policy from the base branch, so a pull request can\'t loosen its own rules. An optional hook stops an agent from installing unapproved packages. An evidence runner records the command, exit code and commit, so a claim that tests pass can be checked. New lessons become rules only after a 10-point check.',
+    result: 'Version 2.6 runs offline with only Git, Python and a shell, and keeps the hooks and settings a project already has. Its effect on agent speed and cost hasn\'t been measured, and the README says so.',
+    stack: ['Python', 'Shell', 'PowerShell', 'Git hooks', 'GitHub Actions', 'Claude Code', 'Gemini', 'Codex'],
+    fig: 'What a change has to pass',
+    flow: [['Audit', '19 checks · HTML report'], ['AGENTS.md', 'One rule set for every agent', 1], ['Commit guard', 'Secrets · dependencies'], ['Pull request gate', 'Policy from the base branch'], ['Evidence', 'Command · exit code · commit']],
+    links: [['Code', GH + 'ai-operating-system'], ['Website', 'https://rudrasharma3.github.io/ai-operating-system/'], ['Sample report', 'https://rudrasharma3.github.io/ai-operating-system/sample-report.html']],
+  },
+  {
+    id: 'design-workflow',
+    name: 'AI Design Workflow',
+    where: 'Private project',
+    year: '2026',
+    line: 'Takes a website or app from the first brief to reviewed designs, with a person approving each big step.',
+    metrics: [['7', 'made-up projects used to test it'], ['1', 'real client website using it'], ['43', 'automatic checks on its own code']],
+    problem: 'Ask an AI tool to design a website and you get one page, fast. A client project needs more: a reason behind each choice, pages that match each other, and a way back when something changes.',
+    built: 'A guided workflow for designers who don\'t write code. They describe the project in their own words. It plans, drafts and shows more than one visual style, then waits for a yes before moving on.',
+    how: 'The designer stays in charge of taste, and the workflow handles the slow setup. Work is reviewed separately from the step that made it. Missing facts about a business stay marked as questions for the client, never filled in.',
+    result: 'Tested on seven made-up projects and in use on its first real client website, where it made the wireframes. It hasn\'t produced a full set of finished pages for a client yet.',
+    stack: ['AI agents', 'Figma', 'JavaScript'],
+    fig: 'From brief to approved design',
+    flow: [['Brief', 'In plain words'], ['Plan', 'Pages and structure'], ['Styles', 'More than one to choose from'], ['Human approval', 'Nothing moves on without it', 1], ['Reviewed design', 'Checked separately']],
+    links: [],
+    note: 'Private project, so this is an overview only.',
   },
   {
     id: 'hours',
@@ -127,7 +145,7 @@ const HABITS = [
     proof: [
       ['Resume Tailor', GH + 'Resume_tailor', 'Any number that isn\'t in your original resume or your own answers is flagged and sent back for a fix.'],
       ['JobPilot', GH + 'JOB_TOOL', 'Drafts are grounded only in information the user actually provided. It never submits anything on its own.'],
-      ['Freelance site', GH + 'Freelance', 'Every stat is pulled from my resume. Testimonials stay marked as placeholders until there are real ones.'],
+      ['Brief & Build site', GH + 'Freelance', 'My freelance team\'s site has no client list or testimonials yet, because there are none to show. The Work section stays hidden until there are.'],
     ],
   },
   {
@@ -135,7 +153,7 @@ const HABITS = [
     line: 'A benchmark that only reports wins isn\'t much of a benchmark.',
     body: 'When something falls short, I write it down next to the result instead of rounding it up. It makes the numbers that did land easier to trust.',
     proof: [
-      ['Speech Flaw Lab', GH + 'speech-flaw-lab/blob/main/results/benchmark.json', 'Recall came in at 75.2% against an 80% target, and the benchmark file marks that gate as FAIL.'],
+      ['Speech Flaw Lab', GH + 'speech-flaw-lab/blob/main/results/benchmark.json', 'Recall on the stronger flaws came in at 75.2% against an 80% target, and the benchmark file marks that gate as FAIL.'],
       ['AI-OS', GH + 'ai-operating-system', 'Its effect on agent speed and cost hasn\'t been measured yet, and the README says exactly that.'],
       ['AI-OS evidence runner', GH + 'ai-operating-system', '"All tests pass" only counts if an execution record backs it up.'],
     ],
@@ -153,14 +171,16 @@ const HABITS = [
 ];
 
 /* ---- GitHub archive: everything not featured above, grouped by the year the repo was created ----
-   repo: repository name on GitHub. live: deployed URL or null. */
+   repo: repository name on GitHub, or null if it is private. live: deployed URL or null. */
 const ARCHIVE = [
   { y: 2026, name: 'Data-Tool', repo: 'Data-Tool', lang: 'Python', tag: 'BytePX', line: 'Data prep studio: pulls from S3, Salesforce, Dynamics 365, Google Sheets and SQL databases, profiles the data, runs 30+ transforms or plain-English commands through a sandboxed agent, and exports back out.' },
   { y: 2026, name: 'StandupPulse', repo: 'ChucklePulse', lang: 'TypeScript', live: 'https://chuckle-pulse.vercel.app', line: 'Google Chat bot that messages each teammate for their standup, turns replies like "project X for 3 hours" into tasks and hours, and builds a dashboard for leads.' },
-  { y: 2026, name: 'Resume Tailor', repo: 'Resume_tailor', lang: 'Python', line: 'Tailors a resume to a job description without inventing anything: a computed ATS score, evidence-checked keywords, and edits written back into the Overleaf .tex.' },
-  { y: 2026, name: 'JobPilot', repo: 'JOB_TOOL', lang: 'TypeScript', tag: 'In progress', line: 'Job-search copilot. Auth with row-level security, resume upload and parsing are done; job matching is next.' },
+  { y: 2026, name: 'Resume Tailor', repo: 'Resume_tailor', lang: 'Python', line: 'Tailors a resume to a job description without inventing anything: a computed ATS score, evidence-checked keywords, and edits written back into the Overleaf .tex. Works with Claude or Gemini, and can be hosted with accounts I approve.' },
+  { y: 2026, name: 'JobPilot', repo: null, lang: 'Python', tag: 'Private', line: 'Job-search dashboard that runs on my own laptop. Collects openings from about 74 company careers pages through their public APIs, scores each one, and tracks applications. It never applies on its own.' },
+  { y: 2026, name: 'JobPilot, first version', repo: 'JOB_TOOL', lang: 'TypeScript', line: 'The earlier web version: auth with row-level security, resume upload and parsing.' },
+  { y: 2026, name: 'Lead research tool', repo: null, lang: 'Python', tag: 'Brief & Build', line: 'Researches businesses that may need a website, keeps evidence for every observation, and drafts emails for a person to review. It has no way to send them, on purpose.' },
   { y: 2026, name: 'Build your own Claude Code', repo: 'codecrafters-claude-code-python', lang: 'Python', line: 'A small coding agent in Python: an agent loop with Read, Write and Bash tools, from the CodeCrafters challenge.' },
-  { y: 2026, name: 'Freelance site', repo: 'Freelance', lang: 'TypeScript', live: 'https://freelance-kappa-orpin.vercel.app', line: 'My freelance site, with its own analytics pipeline: event tracking, UTM attribution and a private dashboard on Supabase.' },
+  { y: 2026, name: 'Brief & Build site', repo: 'Freelance', lang: 'TypeScript', live: 'https://freelance-kappa-orpin.vercel.app', line: 'Site for my small freelance team: a 3D paper story that unfolds as you scroll, and its own analytics with a private dashboard on Supabase.' },
   { y: 2026, name: 'ClearSpend', repo: 'ClearSpend', lang: 'Python', line: 'Expense tracker that parses bank SMS messages into categorised transactions. FastAPI and SQLite.' },
   { y: 2026, name: 'SMS Transaction Parser', repo: 'Parser', lang: 'Python', line: 'Two parsers side by side for bank SMS: regex rules, and Gemini structured outputs validated with Pydantic.' },
   { y: 2026, name: 'Vaultic', repo: 'Finova', lang: 'TypeScript', line: 'Personal-finance prototype that estimates how today\'s spending delays a savings goal. Next.js front end, FastAPI with JWT auth.' },
