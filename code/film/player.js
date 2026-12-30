@@ -1,14 +1,14 @@
 /* Plays the film: turns the scroll position into a moment (0 to 15.5), draws it, and shows its words.
    The page keeps its own native scrolling. Starts only after the page has loaded. */
 import { Kit, S, clamp } from './engine.js?v=1';
-import { film, factory } from './film.js?v=4';
+import { film, factory } from './film.js?v=5';
 
 const root = document.documentElement, $ = (id) => document.getElementById(id);
 const pin = $('film-pin'), words = $('film-words'), skip = $('film-skip'), canvas = $('film-canvas'), box = $('film'), opening = $('top');
 const LEN = film.LEN, STEP = 0.85; // STEP: screens of scrolling per moment (matches .film-space in style.css)
 let kit, p = 0, t = 0, last = 0, idle = 0, sharp = false, ready = false, slow = 0, sh = 1, extra = 0, width = 0, job = 0;
 
-const phone = () => innerWidth < 700;
+const phone = () => innerWidth < 700 || innerWidth < innerHeight; // tall screens get the upright version
 const yOf = (g) => extra + g * sh * STEP;
 const target = () => clamp((scrollY - extra) / (sh * STEP), 0, LEN);
 const jump = (y) => scrollTo({ top: y, behavior: 'instant' });
@@ -51,7 +51,7 @@ function frame(now) {
   const go = 1 - S(3, 5, idle); if ((go <= 0 && sharp) || pin.getBoundingClientRect().bottom < 0) return;
   t += dt * go; const rest = go <= 0, d = devicePixelRatio || 1;
   slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); // 30 frames a second is fine: iPhone Low Power Mode caps there
-  kit.size(rest ? Math.min(phone() ? 3 : 2, Math.max(d, 2)) : Math.min(Math.max(d, 1.5), slow > 40 ? 1.4 : 2)); sharp = rest; draw();
+  kit.size(rest ? Math.min(innerWidth < 700 ? 3 : 2, Math.max(d, 2)) : Math.min(Math.max(d, 1.5), slow > 40 ? 1.4 : 2)); sharp = rest; draw();
 }
 
 async function load() {

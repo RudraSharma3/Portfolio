@@ -148,6 +148,10 @@ a:hover > .arrow, button:hover > .arrow, .chapter:hover .more .arrow { transform
 .film-screen p { margin-top: .75rem; max-width: 23rem; line-height: 1.5; color: var(--ink-2); }
 .is-dark .film-screen div { color: #fffefa; }
 .is-dark .film-screen p { color: #cfe3d9; }
+@media (min-width: 900px) and (min-height: 600px) { .film-screen div.is-last { bottom: 112px; } }
+@media (min-width: 900px) and (max-width: 1199px) and (min-height: 600px) { .film-screen div.is-last { max-width: 14rem; } }
+@media (min-width: 1700px) and (min-height: 600px) { .film-screen div.is-last { bottom: 160px; } }
+@media (min-width: 768px) and (orientation: portrait) { .film-screen div.is-last { max-width: 25rem; bottom: 32vh; bottom: 32svh; } }
 .film-skip { position: absolute; right: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); top: calc(100vh - 72px); top: calc(100svh - 72px); display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1rem; font-size: .875rem; font-weight: 500; color: var(--ink); background: #fffefad9; border-radius: 4px; opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), color .2s, visibility 0s .4s; }
 .film-skip.is-on { opacity: 1; visibility: visible; transition-delay: 0s; }
 .film-skip:hover { color: var(--accent-ink); }
