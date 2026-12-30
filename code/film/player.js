@@ -1,10 +1,10 @@
 /* Plays the film: turns the scroll position into a moment (0 to 15.5), draws it, and shows its words.
    The page keeps its own native scrolling. Starts only after the page has loaded. */
 import { Kit, S, clamp } from './engine.js?v=1';
-import { film, factory } from './film.js?v=2';
+import { film, factory } from './film.js?v=3';
 
 const root = document.documentElement, $ = (id) => document.getElementById(id);
-const pin = $('film-pin'), words = $('film-words'), bar = $('film-bar'), canvas = $('film-canvas'), box = $('film'), opening = $('top');
+const pin = $('film-pin'), words = $('film-words'), skip = $('film-skip'), canvas = $('film-canvas'), box = $('film'), opening = $('top');
 const LEN = film.LEN, STEP = 0.85; // STEP: screens of scrolling per moment (matches .film-space in style.css)
 let kit, p = 0, t = 0, last = 0, idle = 0, sharp = false, ready = false, slow = 0, sh = 1, extra = 0, width = 0, job = 0;
 
@@ -19,23 +19,17 @@ function measure() {
   extra = Math.max(0, opening.offsetHeight - sh); // a tall opening on a small phone scrolls past first
 }
 
-/* words and chapter bar */
+/* words */
 const caps = film.scenes.map(([h, d], i) => {
   const e = document.createElement('div'), a = document.createElement('h2'), b = document.createElement('p');
   a.textContent = h; b.textContent = d; e.append(a, b); if (i === film.scenes.length - 1) e.className = 'is-last'; words.append(e); return e;
 });
-const button = (label, go) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = go; bar.append(b); return b; };
-const tabs = film.chapters.map(([name, g]) => button(name, () => { jump(yOf(g)); p = g - 0.35; wake(); }));
-button('Skip', () => { jump(box.offsetTop + box.offsetHeight); }).className = 'skip-film';
+skip.onclick = () => jump(box.offsetTop + box.offsetHeight);
 
 function label(g, dark) {
   const n = g < 0.75 ? -1 : Math.min(caps.length - 1, Math.round(g) - 1);
   caps.forEach((c, i) => c.classList.toggle('is-on', i === n));
-  pin.classList.toggle('is-dark', dark); bar.classList.toggle('is-on', g > 0.6);
-  tabs.forEach((b, i) => {
-    const a = i ? film.chapters[i][1] - 0.5 : 0.3, z = i < tabs.length - 1 ? film.chapters[i + 1][1] - 0.5 : LEN + 1;
-    b.style.setProperty('--p', clamp((g - a) / (Math.min(z, LEN) - a))); b.setAttribute('aria-current', g >= a && g < z);
-  });
+  pin.classList.toggle('is-dark', dark); skip.classList.toggle('is-on', g > 0.6 && g < LEN - 0.9);
 }
 
 function draw() {

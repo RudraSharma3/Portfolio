@@ -25,7 +25,7 @@
 try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true}))document.documentElement.classList.add('film-on')}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="code/style.css?v=4">
+<link rel="stylesheet" href="code/style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
@@ -65,7 +65,7 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
 <div class="film-pin" id="film-pin">
   <canvas id="film-canvas" aria-hidden="true"></canvas>
   <div class="film-screen" id="film-words"></div>
-  <nav class="film-bar" id="film-bar" aria-label="Film chapters"></nav>
+  <button class="film-skip" id="film-skip" type="button">Skip film <span aria-hidden="true">↓</span></button>
 </div>
 <section class="opening" id="top">
   <div class="wrap">
@@ -387,6 +387,6 @@ try{if(/[?&]film\b/.test(location.search)||!matchMedia('(prefers-reduced-motion:
 
 <script src="code/data.js?v=3" defer></script>
 <script src="code/script.js?v=4" defer></script>
-<script type="module" src="code/film/player.js?v=2"></script>
+<script type="module" src="code/film/player.js?v=3"></script>
 </body>
 </html>

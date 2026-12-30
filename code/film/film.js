@@ -7,7 +7,6 @@ const at = (tab, g) => { if (g <= tab[0][0]) return tab[0][1]; for (let i = 1; i
 const smooth = tab => g => path(tab, g)[0];
 const film = {
   LEN: 15.5,
-  chapters: [['Ask', 1], ['Find', 3], ['Check', 5], ['Build', 9], ['Grow', 12]],
   scenes: [
     ['It starts with a question.', 'Someone asks out loud, and the sound opens into a landscape.'],
     ['Every word is heard.', 'Even the one that slipped, with the exact place and the reason.'],
