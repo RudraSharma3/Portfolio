@@ -1,7 +1,7 @@
 /* Plays the film: turns the scroll position into a moment (0 to 15.5), draws it, and shows its words.
    The page keeps its own native scrolling. Starts only after the page has loaded. */
 import { Kit, S, clamp } from './engine.js?v=1';
-import { film, factory } from './film.js?v=3';
+import { film, factory } from './film.js?v=4';
 
 const root = document.documentElement, $ = (id) => document.getElementById(id);
 const pin = $('film-pin'), words = $('film-words'), skip = $('film-skip'), canvas = $('film-canvas'), box = $('film'), opening = $('top');
@@ -77,7 +77,7 @@ document.addEventListener('click', (e) => {
 async function start() {
   try {
     kit = new Kit(canvas);
-    const img = factory.img = new Image(); img.src = 'assets/film/page.jpg';
+    const img = factory.img = new Image(); img.src = 'assets/film/page.jpg?v=3';
     await Promise.all([img.decode().catch(() => {}), Promise.race([Promise.all(['500', '600'].map((w) => document.fonts.load(w + ' 40px Inter'))).catch(() => {}), new Promise((r) => setTimeout(r, 2500))])]);
     await load();
   } catch (e) { giveUp(e); return; }

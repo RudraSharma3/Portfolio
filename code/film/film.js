@@ -22,7 +22,7 @@ const film = {
     ['And it keeps growing.', '2023: one small house. 2024: a street. 2025: a town.'],
     ['2026. The skyline.', 'BytePX, AI agents, and the big projects.'],
     ['Every light is a project.', '25 repositories and seven main projects.'],
-    ['AI systems that hold up on real, messy data.', 'That is what I build.'],
+    ['AI agents that do real work, and show proof.', 'That is what I build.'],
   ],
   voiceT: smooth([[0, 0], [.9, 1.1], [1.3, 1.95], [2, 3.75], [2.4, 4.1], [3, 4.3]]),
   libT: smooth([[2.35, .3], [2.85, .75], [3.1, 1.2], [3.5, 2], [3.9, 2.85], [4.25, 3.2], [4.6, 3.9], [4.9, 4.4], [5.6, 5]]),
