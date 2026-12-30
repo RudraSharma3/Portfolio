@@ -129,6 +129,52 @@ a:hover > .arrow, button:hover > .arrow, .chapter:hover .more .arrow { transform
 .section-head .t-h1 { margin-top: 1rem; }
 .section-head p { margin-top: 1rem; }
 
+/* ---------- 0. scroll film: a pinned canvas behind the opening, 15.5 moments long ----------
+   Heights are plain CSS so links to the sections below land right before any script runs.
+   Without .film-on (no motion, no script, no graphics chip) only the still pictures show. */
+.film { position: relative; }
+.film-pin, .film-space { display: none; }
+.film-on .film-stills { display: none; }
+.film-on .film-pin { display: block; position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; --fog: 250 248 243; }
+.film-on .film-pin + .opening { margin-top: -100vh; margin-top: -100lvh; }
+.film-on .film-space { display: block; height: 1317vh; height: calc(1217.5svh + 100lvh); pointer-events: none; }
+.film-pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s var(--ease); }
+.film-pin.is-ready canvas { opacity: 1; }
+.film-screen { position: absolute; inset: 0 0 auto; height: 100vh; height: 100svh; pointer-events: none; }
+.film-screen::before { content: ""; position: absolute; left: 0; right: 0; bottom: -20vh; height: 62vh; opacity: var(--shade, 0); background: radial-gradient(ellipse 58% 100% at 6% 100%, rgb(var(--fog) / .96) 50%, rgb(var(--fog) / 0) 100%); }
+.film-screen div { position: absolute; left: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter))); bottom: 108px; max-width: 25rem; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .45s var(--ease), transform .6s var(--ease), visibility 0s .45s; }
+.film-screen div.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: .05s, .05s, 0s; }
+.film-screen h2 { font-size: clamp(1.75rem, 3.1vw, 2.6rem); line-height: 1.06; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.film-screen p { margin-top: .75rem; max-width: 23rem; line-height: 1.5; color: var(--ink-2); }
+.is-dark .film-screen div { color: #fffefa; }
+.is-dark .film-screen p { color: #cfe3d9; }
+.film-bar { position: absolute; left: 50%; top: calc(100vh - 70px); top: calc(100svh - 70px); display: flex; width: min(600px, calc(100vw - 20px)); padding: 4px; background: #fffefa; border: 1px solid var(--line-2); border-radius: 6px; box-shadow: 0 8px 30px #1d1a1526; transform: translate(-50%, 90px); visibility: hidden; transition: transform .5s var(--ease), visibility 0s .5s; }
+.film-bar.is-on { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
+.film-bar button { position: relative; flex: 1 1 0; min-width: 0; min-height: 46px; font-size: .875rem; font-weight: 500; color: var(--ink-2); border-radius: 4px; overflow: hidden; transition: color .2s; }
+.film-bar button:hover { color: var(--accent-ink); }
+.film-bar button::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--accent); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.film-bar [aria-current="true"], .film-bar [aria-current="true"]:hover { background: var(--accent); color: #fffefa; }
+.film-bar [aria-current="true"]::after { background: #8fe0bf; }
+.film-bar .skip-film { border-left: 1px solid var(--line); border-radius: 0; color: var(--ink); }
+.film-stills { padding: 0 0 var(--section); }
+.film-stills .wrap { display: grid; gap: 1.75rem; }
+.film-stills img { width: 100%; border: 1px solid var(--line); }
+.film-stills figcaption { margin-top: .6rem; font-size: .9375rem; color: var(--ink-2); }
+.film-stills b { font-weight: 600; color: var(--ink); margin-right: .35rem; }
+@media (min-width: 768px) { .film-stills .wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); } .film-stills figure { grid-column: span 2; } .film-stills figure:nth-child(-n+2) { grid-column: span 3; } }
+@media (max-width: 767px) {
+  .film-screen div { right: var(--gutter); bottom: 94px; }
+  .film-screen p { margin-top: .5rem; font-size: 1rem; }
+  .film-screen div.is-last { bottom: 31vh; bottom: 31svh; }
+  .film-screen::before { height: 58vh; background: linear-gradient(0deg, rgb(var(--fog) / .96) 48%, rgb(var(--fog) / 0)); }
+}
+@media (max-width: 767px) and (max-height: 620px) { .film-screen h2 { font-size: 1.45rem; } .film-screen p { font-size: .9rem; line-height: 1.4; } }
+@media (max-height: 480px) {
+  .film-screen div, .film-screen div.is-last { max-width: 17rem; right: auto; bottom: 80px; }
+  .film-screen h2 { font-size: 1.4rem; } .film-screen p { font-size: .875rem; }
+  .film-screen::before { height: 130vh; background: linear-gradient(90deg, rgb(var(--fog) / .94) 22%, rgb(var(--fog) / 0) 58%); }
+}
+
 /* ---------- 1. opening ---------- */
 .opening { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; position: relative; padding: calc(var(--nav-h) + 3rem) 0 6rem; }
 .opening .t-display { margin-top: 1.25rem; }
